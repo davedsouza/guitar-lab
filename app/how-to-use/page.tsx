@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import Link from "next/link"
 
@@ -398,6 +399,7 @@ export default function HowToUse() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">How to Use Guitar Lab</h1>
           <p className="text-purple-200">Your complete guide to mastering the guitar with this app</p>
         </div>
+        <VideoShelf slug="how-to-use" />
 
         {/* Quick Overview */}
         <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 mb-8">

@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import Link from "next/link"
 import GuitarTonePicker from "@/components/GuitarTonePicker"
 import BackupPanel from "@/components/jam/BackupPanel"
@@ -48,6 +49,7 @@ export default function JamHub() {
           </Link>
         ))}
       </div>
+      <VideoShelf slug="jam" label="Jam tracks & tips" className="" />
       <Panel title="Back up and move">
         <BackupPanel />
       </Panel>

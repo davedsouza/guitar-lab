@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -796,6 +797,7 @@ export default function PentatonicPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Pentatonic Mastery</h1>
           <p className="text-purple-200">Master all 5 positions of the minor pentatonic, connect them across the neck, and play with licks, bends, and vibrato.</p>
         </div>
+        <VideoShelf slug="pentatonic" />
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">

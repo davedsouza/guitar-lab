@@ -4,6 +4,7 @@ import { Suspense, useMemo, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import ChordDiagram from "@/components/ChordDiagram"
+import VideoShelf from "@/components/VideoShelf"
 import { Chip, Hint, Panel, inputClass } from "@/components/jam/ui"
 import {
   BIBLE_GROUPS, BIBLE_QUALITIES, BIBLE_TOTAL, KINDS, KIND_INFO, bibleIdFromSuffix, bibleQuality,
@@ -91,6 +92,8 @@ function ChordBibleInner() {
         <p className="mb-5 text-purple-300">
           {BIBLE_TOTAL.toLocaleString()} shapes for 12 roots and {BIBLE_QUALITIES.length} chord types. Pick a chord, then pick the voicing that fits your hand and your song.
         </p>
+
+        <VideoShelf slug="chord-bible" className="mb-5" />
 
         <div className="space-y-4">
           <div>

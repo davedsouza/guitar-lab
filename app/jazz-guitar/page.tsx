@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
@@ -710,6 +711,7 @@ export default function JazzGuitarPage() {
             </div>
           </div>
         </div>
+        <VideoShelf slug="jazz-guitar" />
 
         {/* Tab Navigation */}
         <div className="flex gap-1.5 flex-wrap mb-6">

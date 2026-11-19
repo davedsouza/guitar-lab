@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -759,6 +760,7 @@ export default function DiatonicChordsPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Diatonic Chords</h1>
           <p className="text-purple-200">Discover the 7 chords that live inside every scale — and learn which scales to solo with over any chord.</p>
         </div>
+        <VideoShelf slug="diatonic-chords" />
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">

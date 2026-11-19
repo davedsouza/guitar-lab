@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -415,6 +416,7 @@ export default function BluesPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">12-Bar Blues</h1>
           <p className="text-purple-200">The foundation of blues, rock & roll, and modern music</p>
         </div>
+        <VideoShelf slug="blues" />
 
         {/* Key Selector */}
         <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 border border-white/20 mb-6">

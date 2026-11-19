@@ -3,6 +3,7 @@
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
+import VideoShelf from "@/components/VideoShelf"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -1054,6 +1055,8 @@ export default function PracticeRoutinePage() {
             </div>
           ))}
         </div>
+
+        <VideoShelf slug="practice-routine" className="mb-6" />
 
         {/* Tab bar */}
         <div className="flex flex-wrap gap-2 mb-8">

@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import Link from "next/link"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -565,6 +566,7 @@ export default function ChordSubstitutions() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Chord Substitutions</h1>
           <p className="text-purple-200">Transform progressions with advanced substitution techniques</p>
         </div>
+        <VideoShelf slug="chord-substitutions" />
 
         {/* Key Selector — always visible */}
         <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-5 border border-white/20 mb-6">

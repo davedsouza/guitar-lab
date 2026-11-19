@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import Link from "next/link"
 import { useState, useCallback } from "react"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -348,6 +349,7 @@ export default function TonalMapPage() {
             The gravitational field of a key — how chords function, where they pull, and how to connect them.
           </p>
         </div>
+        <VideoShelf slug="tonal-map" />
 
         {/* Key selector */}
         <div className="mb-6 flex flex-wrap gap-2">

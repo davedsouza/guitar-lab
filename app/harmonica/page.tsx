@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { Suspense, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -778,6 +779,8 @@ function HarmonicaInner() {
             {" "}<Link href="/jam" className="font-semibold underline">Back to Jam</Link>
           </p>
         )}
+
+        <VideoShelf slug="harmonica" className="mb-5" />
 
         <div className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3">
           <label htmlFor="harp-key" className="text-sm font-semibold text-white">My harp</label>

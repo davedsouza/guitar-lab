@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -1474,6 +1475,8 @@ export default function GuitaristWorkflowPage() {
             </button>
           ))}
         </div>
+
+        <VideoShelf slug="guitarist-workflow" groups={[selectedId, "general"]} className="mb-6" />
 
         {/* View toggle */}
         <div className="flex gap-2 mb-6">

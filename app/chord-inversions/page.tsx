@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
@@ -957,6 +958,7 @@ export default function ChordInversionsPage() {
             Same chords, richer sound — the art of choosing which note goes on the bottom.
           </p>
         </div>
+        <VideoShelf slug="chord-inversions" />
 
         {/* Tab Bar */}
         <div className="flex flex-wrap gap-2 mb-8">

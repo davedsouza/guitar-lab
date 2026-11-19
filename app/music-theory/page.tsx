@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 
@@ -93,6 +94,7 @@ export default function MusicTheory() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Music Theory for Guitar</h1>
           <p className="text-purple-200">Build a strong foundation with interactive learning</p>
         </div>
+        <VideoShelf slug="music-theory" />
 
         {/* Intro */}
         <div className="space-y-4 mb-8">

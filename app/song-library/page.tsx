@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import Link from "next/link"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -530,6 +531,7 @@ export default function SongLibrary() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Song Library</h1>
           <p className="text-purple-200">Real songs with chord diagrams, scales to solo over, and theory insights. Transpose to any key instantly.</p>
         </div>
+        <VideoShelf slug="song-library" />
 
         {/* Key Selector */}
         <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-5 border border-white/20 mb-5">

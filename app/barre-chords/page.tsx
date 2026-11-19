@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
@@ -224,6 +225,7 @@ export default function BarreChordsPage() {
             Master the technique that unlocks every chord on the neck
           </p>
         </div>
+        <VideoShelf slug="barre-chords" />
 
         {/* Tab bar */}
         <div className="flex flex-wrap gap-2 mb-8">

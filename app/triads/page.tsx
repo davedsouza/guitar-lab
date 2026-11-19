@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import Link from "next/link"
 import { useState } from "react"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -161,6 +162,7 @@ export default function TriadsPage() {
           <h1 className="text-4xl font-bold text-white mb-2">Triads</h1>
           <p className="text-purple-200/70">Three-note chords — major, minor, inversions, open voicings, and voice leading.</p>
         </div>
+        <VideoShelf slug="triads" />
 
         {/* Tabs */}
         <div className="flex gap-2 mb-8 flex-wrap">

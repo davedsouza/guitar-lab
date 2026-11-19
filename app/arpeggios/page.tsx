@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import FullChordFretboard from "@/components/FullChordFretboard"
@@ -220,6 +221,7 @@ export default function Arpeggios() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Arpeggios</h1>
           <p className="text-purple-200">Master playing chords note-by-note across the fretboard</p>
         </div>
+        <VideoShelf slug="arpeggios" />
 
         {/* Intro */}
         <div className="space-y-4 mb-8">

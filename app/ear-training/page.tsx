@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import React, { useState } from "react"
 import Link from "next/link"
 import GuitarTonePicker from "@/components/GuitarTonePicker"
@@ -158,6 +159,7 @@ export default function EarTrainingPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2 mt-4">Ear Training</h1>
           <p className="text-purple-300 text-sm sm:text-base">Train your ears to recognize intervals, chords, and melodies — the skill that ties everything together</p>
         </div>
+        <VideoShelf slug="ear-training" />
 
         <GuitarTonePicker variant="select" className="mb-4" />
 

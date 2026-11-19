@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -1554,6 +1555,12 @@ export default function RiffsPage() {
             </button>
           ))}
         </div>
+
+        <VideoShelf
+          slug="riffs"
+          label="Watch & learn"
+          groups={[activeTab === "what-makes-a-riff" || activeTab === "technique" ? "learn" : activeTab === "signature-licks" ? "licks" : activeTab]}
+        />
 
         {/* Content */}
         <div className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 border border-white/10">

@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
@@ -940,6 +941,7 @@ export default function StandardNotationPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Standard Notation</h1>
           <p className="text-purple-200">Read music the way every other instrument does. Unlock sheet music, lead sheets, and a new way of thinking.</p>
         </div>
+        <VideoShelf slug="standard-notation" />
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">

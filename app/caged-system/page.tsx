@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import Link from "next/link"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -88,6 +89,7 @@ export default function CAGEDSystem() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">CAGED System</h1>
           <p className="text-purple-200">Master the fretboard by connecting 5 chord shapes</p>
         </div>
+        <VideoShelf slug="caged-system" />
 
         {/* Intro */}
         <div className="space-y-4 mb-8">

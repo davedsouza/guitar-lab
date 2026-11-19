@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
@@ -788,6 +789,7 @@ export default function FunkGuitarPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Funk Guitar</h1>
           <p className="text-purple-200">Rhythm, pocket, and the chicken scratch. Master the groove-based technique that powers soul, R&B, and funk.</p>
         </div>
+        <VideoShelf slug="funk-guitar" />
         <div className="flex flex-wrap gap-2 mb-8">
           {TABS.map(t => (
             <button key={t.id} onClick={() => setActiveTab(t.id)}

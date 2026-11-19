@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 
@@ -277,6 +278,7 @@ export default function RhythmTrainer() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Rhythm Trainer</h1>
           <p className="text-purple-200">Master strumming patterns and timing with visual and audio guides</p>
         </div>
+        <VideoShelf slug="rhythm-trainer" />
 
         {/* Intro */}
         <div className="space-y-4 mb-8">

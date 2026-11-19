@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import Link from "next/link"
 import ScaleDiagram from "@/components/ScaleDiagram"
@@ -385,6 +386,7 @@ export default function Scales() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Guitar Scales</h1>
           <p className="text-purple-200">Master scales across the entire fretboard</p>
         </div>
+        <VideoShelf slug="scales" />
 
         {/* Intro */}
         <div className="space-y-4 mb-8">

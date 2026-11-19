@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
@@ -1466,6 +1467,7 @@ export default function SlideGuitarPage() {
             intonation, vibrato, and the art of making a guitar sing like a human voice.
           </p>
         </div>
+        <VideoShelf slug="slide-guitar" />
 
         <div className="flex flex-wrap gap-2 mb-6">
           {TABS.map((t) => (

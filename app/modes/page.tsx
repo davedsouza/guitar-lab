@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -646,6 +647,7 @@ export default function ModesPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Modes Made Practical</h1>
           <p className="text-purple-200">Dorian, Mixolydian, Phrygian, Lydian, Aeolian — understand and apply each mode with real examples and TAB.</p>
         </div>
+        <VideoShelf slug="modes" />
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">

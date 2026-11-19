@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import React, { useState } from "react"
 import Link from "next/link"
 
@@ -622,6 +623,7 @@ export default function CapoGuidePage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Capo Guide</h1>
           <p className="text-purple-200">Understand the capo completely — how it shifts keys, which positions unlock which songs, and how to transpose any song without barre chords.</p>
         </div>
+        <VideoShelf slug="capo-guide" />
         <div className="flex flex-wrap gap-2 mb-8">
           {TABS.map(t => (
             <button

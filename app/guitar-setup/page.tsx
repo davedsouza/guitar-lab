@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import React, { useState } from "react"
 import Link from "next/link"
 
@@ -66,6 +67,7 @@ export default function GuitarSetupPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2 mt-4">Guitar Setup & Maintenance</h1>
           <p className="text-purple-300 text-sm sm:text-base">Keep your guitar playing and sounding its best — understand every adjustment from restringing to intonation</p>
         </div>
+        <VideoShelf slug="guitar-setup" />
 
         <div className="flex flex-wrap gap-2 mb-8">
           {TABS.map((tab, i) => (

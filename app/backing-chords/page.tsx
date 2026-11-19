@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import React, { useState } from "react"
 import Link from "next/link"
@@ -1381,6 +1382,7 @@ export default function BackingChordsPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Backing Chords for Scales</h1>
           <p className="text-purple-200">Playing a scale or mode? Learn which chord progressions bring out its character — and why.</p>
         </div>
+        <VideoShelf slug="backing-chords" />
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">

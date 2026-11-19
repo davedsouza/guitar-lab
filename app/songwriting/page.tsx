@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import React, { useState } from "react"
 import Link from "next/link"
 
@@ -525,6 +526,7 @@ export default function SongwritingPage() {
             </div>
           </div>
         </div>
+        <VideoShelf slug="songwriting" />
 
         {/* Tab Navigation */}
         <div className="flex gap-1.5 flex-wrap mb-6">

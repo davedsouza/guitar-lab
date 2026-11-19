@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -761,7 +762,8 @@ export default function BassGuitarModule() {
           ← Back to Home
         </Link>
         <h1 className="text-3xl sm:text-4xl font-bold text-white mb-1">Bass Guitar</h1>
-        <p className="text-purple-300 mb-8">Foundation, scales, groove, and technique for the low end</p>
+        <p className="text-purple-300 mb-6">Foundation, scales, groove, and technique for the low end</p>
+        <VideoShelf slug="bass-guitar" />
 
         {/* Main Tab Nav */}
         <div className="flex gap-2 mb-8 overflow-x-auto pb-1">

@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import KeyPicker from "@/components/jam/KeyPicker"
 import PlayBar from "@/components/jam/PlayBar"
@@ -236,6 +237,7 @@ export default function SoloOverChanges() {
         </>
       )}
 
+      <VideoShelf slug="improvisation" label="Soloing lessons" className="" />
       <NextSteps items={[{ href: "/jam/scales", label: "Scales" }, { href: "/jam/progressions", label: "Ideas" }, { href: "/jam/chart", label: "Chart" }, { href: "/chord-bible", label: "Chord Bible" }]} />
     </div>
   )

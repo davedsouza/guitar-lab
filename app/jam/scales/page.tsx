@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { Suspense, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -282,6 +283,7 @@ function ScalesInner() {
           <li>Leave space. Two notes and a pause beat a fast run.</li>
         </ul>
       </Panel>
+      <VideoShelf slug="scales" label="Scale lessons" className="" />
       <NextSteps items={[{ href: "/jam/solo", label: "Solo over changes" }, { href: "/jam/progressions", label: "Ideas" }, { href: "/jam/circle", label: "Circle of 5ths" }, { href: "/chord-bible", label: "Chord Bible" }]} />
     </div>
   )

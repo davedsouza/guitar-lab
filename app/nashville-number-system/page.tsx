@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import Link from "next/link"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -170,6 +171,7 @@ export default function NashvilleNumberSystem() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Nashville Number System</h1>
           <p className="text-purple-200">Master the universal language of chord progressions</p>
         </div>
+        <VideoShelf slug="nashville-number-system" />
 
         {/* Intro */}
         <div className="space-y-4 mb-8">

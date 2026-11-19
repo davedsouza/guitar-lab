@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import Link from "next/link"
 import { useState, useEffect } from "react"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -521,6 +522,7 @@ export default function CircleOfFifthsPage() {
           <h1 className="text-4xl font-bold text-white mb-2">Circle of Fifths</h1>
           <p className="text-purple-200/70">The map of all 12 keys — how they relate, how to move between them, and why it matters.</p>
         </div>
+        <VideoShelf slug="circle-of-fifths" />
 
         <div className="flex gap-2 mb-8 flex-wrap">
           {TABS.map(t => (

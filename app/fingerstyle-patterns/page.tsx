@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import GuitarTonePicker from "@/components/GuitarTonePicker"
@@ -230,6 +231,7 @@ export default function FingerstylePatterns() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Fingerstyle Patterns</h1>
           <p className="text-purple-200">Master the art of fingerpicking with classic patterns and techniques</p>
         </div>
+        <VideoShelf slug="fingerstyle-patterns" />
 
         {/* Intro */}
         <div className="space-y-4 mb-8">

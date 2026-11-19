@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -544,6 +545,7 @@ export default function ImprovisationPage() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Improvisation</h1>
           <p className="text-purple-200">Learn to improvise with purpose — phrases, motifs, space, and dynamics that make your solos memorable.</p>
         </div>
+        <VideoShelf slug="improvisation" />
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">

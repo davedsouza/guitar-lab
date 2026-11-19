@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react"
 import Link from "next/link"
@@ -742,6 +743,7 @@ export default function BeginnerModule() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Beginner Module</h1>
           <p className="text-purple-200">Master the fundamentals of guitar playing</p>
         </div>
+        <VideoShelf slug="beginner" />
 
         {/* Section Navigation */}
         <div className="mb-8 overflow-x-auto">

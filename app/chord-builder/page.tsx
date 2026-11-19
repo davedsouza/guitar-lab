@@ -1,5 +1,6 @@
 "use client"
 
+import VideoShelf from "@/components/VideoShelf"
 import { useState } from "react"
 import Link from "next/link"
 import ChordDiagram from "@/components/ChordDiagram"
@@ -90,6 +91,7 @@ export default function ChordBuilder() {
           <h1 className="text-2xl sm:text-4xl font-bold text-white mb-2">Chord Builder</h1>
           <p className="text-purple-200">Learn how chords are constructed from intervals</p>
         </div>
+        <VideoShelf slug="chord-builder" />
 
         {/* Main Content */}
         <div className="grid lg:grid-cols-2 gap-8">

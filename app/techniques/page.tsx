@@ -1,5 +1,6 @@
 "use client";
 
+import VideoShelf from "@/components/VideoShelf"
 import AsciiTab from "@/components/AsciiTab"
 import { useState } from "react";
 import Link from "next/link";
@@ -737,6 +738,7 @@ export default function TechniquesPage() {
             legato, and muting — the difference between playing notes and making music.
           </p>
         </div>
+        <VideoShelf slug="techniques" />
 
         <div className="flex flex-wrap gap-2 mb-8">
           {TABS.map((tab) => (

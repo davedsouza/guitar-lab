@@ -13,6 +13,7 @@ const TILES = [
   { href: "/jam/nashville", title: "Nashville", sub: "Numbers cheat sheet" },
   { href: "/jam/builder", title: "Song Builder", sub: "Add chords, see what is next" },
   { href: "/jam/progressions", title: "Ideas", sub: "Progressions by genre" },
+  { href: "/jam/classics", title: "Classics", sub: "9 loops, shapes up the neck" },
   { href: "/jam/identify", title: "Chord Identifier", sub: "Tap or type notes, get the name" },
   { href: "/jam/transpose", title: "Transpose", sub: "Keys and capo" },
   { href: "/jam/setlist", title: "Setlist", sub: "Key, tempo, capo" },

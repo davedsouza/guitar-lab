@@ -7,7 +7,8 @@ import {
   PARTS, PLAN_MAX, getStyle, keyName, makePlan, readChordInput,
   type PlanIdea, type PlanState,
 } from "@/lib/jam/plan"
-import type { KeyRef } from "@/lib/jam/theory"
+import { classicChordNames, recommendClassics } from "@/lib/jam/classics"
+import { noteName, prefersFlats, type KeyRef } from "@/lib/jam/theory"
 
 const EXAMPLES: { label: string; chords: string[] }[] = [
   { label: "F9 G9", chords: ["F9", "G9"] },
@@ -60,6 +61,9 @@ export default function PartPlanner({
   const part = PARTS.find(p => p.id === plan.part) ?? PARTS[0]
   const result = useMemo(() => makePlan(plan.wanted, plan.style, plan.key, plan.keep), [plan.wanted, plan.style, plan.key, plan.keep])
   const dir = style.direction
+  const tonic = result ? (result.key.minor ? (result.key.root + 3) % 12 : result.key.root) : 7
+  const classicKey: KeyRef = { root: tonic, minor: false }
+  const classicIdeas = recommendClassics({ genre: style.genre, part: plan.part }).slice(0, 3)
 
   function add() {
     const { ok, bad } = readChordInput(input)
@@ -85,6 +89,27 @@ export default function PartPlanner({
           ))}
         </div>
         <p className="mt-3 text-sm text-white/80">{part.tip}</p>
+      </Panel>
+
+      <Panel title={`Classic loops for a ${part.label.toLowerCase()}`}>
+        <p className="mb-3 text-sm text-white/80">
+          Tried-and-true progressions that suit this part and style, in {noteName(tonic, prefersFlats(classicKey))} major{result ? " (the key below)" : ""}. Not sure where to start? Pick one.
+        </p>
+        <ul className="space-y-2">
+          {classicIdeas.map(c => {
+            const names = classicChordNames(c, classicKey)
+            return (
+              <li key={c.id} className="rounded-xl border border-white/15 bg-white/[0.05] p-3">
+                <h3 className="text-sm font-bold text-white">{c.name} <span className="font-semibold text-amber-300">{c.roman.join("-")}</span></h3>
+                <p className="text-xs text-purple-200">{c.mood}</p>
+                <div className="flex flex-wrap gap-x-3">
+                  {names.map((n, i) => <ChordTap key={i} chord={n} className="-mx-1 min-h-11 px-1 text-lg font-extrabold text-amber-300">{n}</ChordTap>)}
+                </div>
+                <BigButton tone="ghost" className="mt-1 min-h-12 w-full text-base" onClick={() => onUse(names, classicKey)}>Use this in the builder</BigButton>
+              </li>
+            )
+          })}
+        </ul>
       </Panel>
 
       <Panel title="Chords you want in the mix">

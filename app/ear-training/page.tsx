@@ -4,6 +4,7 @@ import VideoShelf from "@/components/VideoShelf"
 import React, { useState } from "react"
 import Link from "next/link"
 import GuitarTonePicker from "@/components/GuitarTonePicker"
+import ProgressionEarDrill from "@/components/ProgressionEarDrill"
 import { getGuitarKind, playGuitarNote, preloadGuitar } from "@/lib/jam/guitarAudio"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -69,7 +70,7 @@ function freqToMidi(freq: number) {
 const BASE_FREQ = 261.63 // C4
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
-const TABS = ["Why Ear Training?", "Intervals", "Interval Trainer", "Chord Quality", "Chord Trainer", "Melodic Memory", "Practice Plan"]
+const TABS = ["Why Ear Training?", "Intervals", "Interval Trainer", "Chord Quality", "Chord Trainer", "Melodic Memory", "Progression Trainer", "Practice Plan"]
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function EarTrainingPage() {
@@ -576,8 +577,11 @@ export default function EarTrainingPage() {
             </div>
           )}
 
-          {/* ── Tab 6: Practice Plan ──────────────────────────────── */}
-          {activeTab === 6 && (
+          {/* ── Tab 6: Progression Trainer ───────────────────────── */}
+          {activeTab === 6 && <ProgressionEarDrill />}
+
+          {/* ── Tab 7: Practice Plan ──────────────────────────────── */}
+          {activeTab === 7 && (
             <div>
               <h2 className="text-xl font-bold text-white mb-4">Ear Training Practice Plan</h2>
               <Card>

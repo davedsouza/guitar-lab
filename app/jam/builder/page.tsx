@@ -8,6 +8,7 @@ import ChordLab, { applySwaps, type Swaps } from "@/components/jam/ChordLab"
 import PlayBar from "@/components/jam/PlayBar"
 import KeyPicker from "@/components/jam/KeyPicker"
 import PartPlanner from "@/components/jam/PartPlanner"
+import ClassicHint from "@/components/jam/ClassicHint"
 import { BigButton, Chip, Hint, NextSteps, Panel, inputClass } from "@/components/jam/ui"
 import { GROUPS, keyCandidates, keyChordList, loopBack, romanLine, suggestNext, type Suggestion } from "@/lib/jam/next"
 import { chordsToChartBody } from "@/lib/jam/charts"
@@ -303,6 +304,7 @@ export default function BuilderPage() {
       {chords.length >= 2 && key && (
         <>
           {capoHint && <p className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-100">{capoHint}</p>}
+          <ClassicHint chords={chords} />
           <Panel title="Play it and try changes">
             <div className="flex flex-wrap gap-2" aria-label="Your chords, playing now">
               {played.map((c, i) => (

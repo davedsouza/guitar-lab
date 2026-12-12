@@ -7,6 +7,7 @@ import { useChordSheet } from "@/components/jam/ChordSheet"
 import KeyPicker from "@/components/jam/KeyPicker"
 import PlayBar from "@/components/jam/PlayBar"
 import ShareButton from "@/components/jam/ShareButton"
+import ClassicHint from "@/components/jam/ClassicHint"
 import { BigButton, Chip, Hint, NextSteps, Panel, inputClass } from "@/components/jam/ui"
 import type { GuidanceGenre } from "@/lib/jam/band"
 import { STARTER_CHARTS } from "@/lib/jam/charts"
@@ -428,6 +429,8 @@ function ChartInner() {
           {unique.map(c => <Chip key={c} onClick={() => showChord(c)}>{c}</Chip>)}
         </div>
       </Panel>
+
+      {phrases.slice(0, 3).map(ph => <ClassicHint key={ph.label} chords={ph.chords} label={ph.label} />)}
 
       <BandGuidance
         genre={(active.genre as GuidanceGenre) || "general"}

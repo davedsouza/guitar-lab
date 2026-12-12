@@ -79,27 +79,26 @@ export interface PlayOptions {
   onEnd?: () => void
 }
 
-// Call from a tap so the audio context can start. Plays one bar per chord.
-export function playProgression(chords: string[], opts: PlayOptions) {
+interface Bar { midis: number[]; k: number }
+
+function runBars(bars: Bar[], opts: PlayOptions) {
   stopProgression()
-  const valid = chords.map((c, k) => ({ c, k })).filter(x => chordInfo(x.c))
-  const list = valid.map(x => x.c)
-  if (list.length === 0) { opts.onEnd?.(); return }
+  if (bars.length === 0) { opts.onEnd?.(); return }
   preloadGuitar(getGuitarKind())
   running = true
   endCb = opts.onEnd
   const beat = 60 / Math.max(30, Math.min(240, opts.bpm))
   const barMs = beat * BEATS_PER_BAR * 1000
   const startAt = performance.now() + 120
-  const total = list.length
+  const total = bars.length
 
   const step = (n: number) => {
     if (!running) return
     const i = n % total
     const barStart = startAt + n * barMs
     const delay = Math.max(0, (barStart - performance.now()) / 1000)
-    scheduleBar(chordMidis(list[i]), opts.style, beat, delay)
-    const ui = window.setTimeout(() => { if (running) opts.onStep?.(valid[i].k) }, Math.max(0, barStart - performance.now()))
+    scheduleBar(bars[i].midis, opts.style, beat, delay)
+    const ui = window.setTimeout(() => { if (running) opts.onStep?.(bars[i].k) }, Math.max(0, barStart - performance.now()))
     timers.push(ui)
     const last = n === total - 1 && !opts.loop
     if (last) {
@@ -114,4 +113,15 @@ export function playProgression(chords: string[], opts: PlayOptions) {
     timers.push(window.setTimeout(() => step(n + 1), Math.max(0, barStart + barMs - performance.now() - LEAD_MS)))
   }
   step(0)
+}
+
+// Call from a tap so the audio context can start. Plays one bar per chord.
+export function playProgression(chords: string[], opts: PlayOptions) {
+  const bars = chords.map((c, k) => ({ c, k })).filter(x => chordInfo(x.c)).map(x => ({ midis: chordMidis(x.c), k: x.k }))
+  runBars(bars, opts)
+}
+
+/** Plays exact fingerings (low E to high e) one bar each. */
+export function playShapes(shapes: (number | string)[][], opts: PlayOptions) {
+  runBars(shapes.map((f, k) => ({ midis: fingersToMidi(f), k })), opts)
 }

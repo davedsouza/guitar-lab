@@ -39,7 +39,7 @@ const MODULES: Module[] = [
     title: "Jam Mode",
     description: "Built for your phone when you are playing with other people: chord finder with tab, Nashville cheat sheet, transpose and capo, big-print charts, setlist, progression ideas by genre, tuner, and tips for each instrument in your band.",
     cta: "Open Jam Mode",
-    tags: ["jam", "live", "band", "phone", "nashville", "chord finder", "tab", "transpose", "capo", "setlist", "chart", "tuner", "metronome", "progressions", "genre", "bass", "piano", "harmonica", "key finder"],
+    tags: ["jam", "live", "band", "phone", "nashville", "chord finder", "tab", "transpose", "capo", "setlist", "chart", "tuner", "metronome", "progressions", "classic progressions", "loops", "genre", "bass", "piano", "harmonica", "key finder"],
     category: "songs",
   },
   {
@@ -151,7 +151,7 @@ const MODULES: Module[] = [
     title: "Chord Progressions",
     description: "Explore common progressions used in popular music. Practice in all keys and understand the theory.",
     cta: "Explore Progressions",
-    tags: ["progressions", "chords", "keys", "popular music", "I IV V", "practice"],
+    tags: ["progressions", "classic loops", "chords", "keys", "popular music", "I IV V", "practice"],
     category: "chords",
   },
   {

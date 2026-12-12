@@ -5,11 +5,13 @@ import { useState } from "react"
 import Link from "next/link"
 import ChordDiagram from "@/components/ChordDiagram"
 import FullChordFretboard from "@/components/FullChordFretboard"
+import ClassicShapes from "@/components/jam/ClassicShapes"
 import { getChordShape, getChordVoicings } from "@/lib/chordShapes"
+import { CLASSICS, songsUsing } from "@/lib/jam/classics"
 
 const KEYS = ["C", "C#/Db", "D", "D#/Eb", "E", "F", "F#/Gb", "G", "G#/Ab", "A", "A#/Bb", "B"]
 
-const PROGRESSIONS = [
+const BASE_PROGRESSIONS = [
   {
     name: "I - V - vi - IV",
     roman: ["I", "V", "vi", "IV"],
@@ -52,6 +54,19 @@ const PROGRESSIONS = [
     examples: ["Canon in D - Pachelbel", "Basket Case - Green Day", "Hook - Blues Traveler"],
     degrees: [0, 7, 9, 4, 5, 0, 5, 7]
   },
+]
+
+const sameDegrees = (a: number[], b: number[]) => a.length === b.length && a.every((d, i) => d === b[i])
+
+const PROGRESSIONS = [
+  ...BASE_PROGRESSIONS,
+  ...CLASSICS.filter(c => !BASE_PROGRESSIONS.some(b => sameDegrees(b.degrees, c.steps))).map(c => ({
+    name: c.roman.join(" - "),
+    roman: c.roman,
+    description: c.summary,
+    examples: songsUsing(c.id).map(x => `${x.title} - ${x.artist}`),
+    degrees: c.steps,
+  })),
 ]
 
 const MAJOR_SCALE = [
@@ -97,6 +112,7 @@ export default function Progressions() {
   }
 
   const progression = PROGRESSIONS[selectedProgression]
+  const classic = CLASSICS.find(c => sameDegrees(c.steps, progression.degrees))
   const chords = progression.degrees.map((degree, index) => ({
     note: getChordFromDegree(degree),
     quality: getChordQuality(degree),
@@ -269,14 +285,16 @@ export default function Progressions() {
               <div className="bg-white/10 rounded-xl p-4">
                 <div className="text-purple-200 text-sm mb-2">About this progression:</div>
                 <div className="text-white mb-3">{progression.description}</div>
-                <div className="text-purple-300 text-sm">
-                  <div className="font-semibold mb-1">Famous songs using this:</div>
-                  <ul className="list-disc list-inside">
-                    {progression.examples.map((example, index) => (
-                      <li key={index}>{example}</li>
-                    ))}
-                  </ul>
-                </div>
+                {progression.examples.length > 0 && (
+                  <div className="text-purple-300 text-sm">
+                    <div className="font-semibold mb-1">Songs using this:</div>
+                    <ul className="list-disc list-inside">
+                      {progression.examples.map((example, index) => (
+                        <li key={index}>{example}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -351,6 +369,20 @@ export default function Progressions() {
             </div>
           </div>
         </div>
+
+        {classic && (
+          <div className="mt-8 bg-white/5 backdrop-blur rounded-xl p-6 border border-white/10">
+            <h3 className="text-xl font-bold text-white mb-2">Five places on the neck</h3>
+            <p className="text-purple-200 text-sm">
+              The same {classic.roman.join("-")} loop in {KEYS[selectedKey]} as real shapes, from the nut up the neck. {classic.why}
+            </p>
+            <ClassicShapes key={`${classic.id}-${selectedKey}`} classic={classic} keyRoot={selectedKey} />
+            <p className="mt-3 text-sm">
+              <Link href="/jam/classics" className="font-semibold text-amber-300 underline underline-offset-2">Open in Jam Mode</Link>
+              <span className="text-purple-200"> for what to play on lead, bass, piano and harmonica.</span>
+            </p>
+          </div>
+        )}
 
         {/* Complete Fretboard View */}
         <div className="mt-8 bg-white/5 backdrop-blur rounded-xl p-6 border border-white/10">

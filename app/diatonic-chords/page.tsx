@@ -761,6 +761,11 @@ export default function DiatonicChordsPage() {
           <p className="text-purple-200">Discover the 7 chords that live inside every scale — and learn which scales to solo with over any chord.</p>
         </div>
         <VideoShelf slug="diatonic-chords" />
+        <p className="mb-4 text-sm text-purple-200">
+          Ready to use these chords? See the nine{" "}
+          <Link href="/jam/classics" className="font-semibold text-amber-300 underline">classic chord loops</Link>
+          {" "}built from them, with shapes up the neck.
+        </p>
 
         {/* Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">

@@ -16,6 +16,7 @@ const TITLES: Record<string, string> = {
   "/jam/transpose": "Transpose & Capo",
   "/jam/chart": "Chart",
   "/jam/progressions": "Progression Ideas",
+  "/jam/classics": "Classic Progressions",
   "/jam/setlist": "Setlist",
   "/jam/key-finder": "Key Finder",
   "/jam/builder": "Song Builder",

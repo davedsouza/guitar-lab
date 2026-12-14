@@ -1,6 +1,7 @@
 "use client"
 
 import { Fragment, Suspense, useEffect, useMemo, useRef, useState } from "react"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import BandGuidance from "@/components/jam/BandGuidance"
 import { useChordSheet } from "@/components/jam/ChordSheet"
@@ -10,6 +11,7 @@ import ShareButton from "@/components/jam/ShareButton"
 import ClassicHint from "@/components/jam/ClassicHint"
 import { BigButton, Chip, Hint, NextSteps, Panel, inputClass } from "@/components/jam/ui"
 import type { GuidanceGenre } from "@/lib/jam/band"
+import { parseBack } from "@/lib/jam/back"
 import { STARTER_CHARTS } from "@/lib/jam/charts"
 import { MOODS, moodChord } from "@/lib/jam/swap"
 import { chartToText, textToChart } from "@/lib/jam/share"
@@ -105,7 +107,9 @@ export default function ChartPage() {
 
 function ChartInner() {
   const [charts, setCharts, loaded] = useLocalState<SavedChart[]>(CHARTS_KEY, [], parseCharts)
-  const idParam = useSearchParams().get("id")
+  const search = useSearchParams()
+  const idParam = search.get("id")
+  const back = parseBack(search.get("back"))
   const [activeId, setActiveId] = useState<string | null>(idParam)
   const [rawMode, setMode] = useState<Mode>(idParam ? "view" : "list")
   const [shift, setShift] = useState(0)
@@ -351,6 +355,15 @@ function ChartInner() {
 
   return (
     <div className="space-y-4 pb-28">
+      {back && (
+        <Link
+          href={back.href}
+          className="flex min-h-12 items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-400/10 px-4 text-base font-bold text-amber-300 active:bg-amber-400/20"
+        >
+          <span aria-hidden className="text-xl leading-none">‹</span>
+          {back.label}
+        </Link>
+      )}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-2xl font-black leading-tight">{active.title}</h2>

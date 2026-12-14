@@ -410,16 +410,19 @@ export function songsUsing(id: ClassicId): SongUse[] {
 
 // ─── Recommendations ─────────────────────────────────────────────────────────
 
-export function recommendClassics(opts: { genre?: GenreId | "general"; part?: ClassicPart; exclude?: ClassicId[] }): Classic[] {
+export function recommendClassics(opts: { genre?: GenreId | "general" | GenreId[]; part?: ClassicPart; exclude?: ClassicId[] }): Classic[] {
   const { genre, part, exclude = [] } = opts
+  const wanted = (Array.isArray(genre) ? genre : genre && genre !== "general" ? [genre] : [])
   return CLASSICS
     .filter(c => !exclude.includes(c.id))
     .map(c => {
       let score = 0
-      if (genre && genre !== "general") {
-        const i = c.genres.indexOf(genre)
-        score += i === -1 ? 0 : 4 - i
+      let hits = 0
+      for (const g of wanted) {
+        const i = c.genres.indexOf(g)
+        if (i !== -1) { score += 4 - i; hits++ }
       }
+      if (wanted.length > 1 && hits === wanted.length) score += 3
       if (part) score += c.fit[part] * 2
       return { c, score }
     })

@@ -11,6 +11,7 @@ import PartPlanner from "@/components/jam/PartPlanner"
 import ClassicHint from "@/components/jam/ClassicHint"
 import { BigButton, Chip, Hint, NextSteps, Panel, inputClass } from "@/components/jam/ui"
 import { GROUPS, keyCandidates, keyChordList, loopBack, romanLine, suggestNext, type Suggestion } from "@/lib/jam/next"
+import { chartLink } from "@/lib/jam/back"
 import { chordsToChartBody } from "@/lib/jam/charts"
 import { getGenre } from "@/lib/jam/genres"
 import { makeChart, prependChart, useLocalState, useRememberedKey } from "@/lib/jam/storage"
@@ -105,7 +106,7 @@ export default function BuilderPage() {
     if (!key) return
     const chart = makeChart({ title: "My progression", key: keyLabel(key), genre: style.genre, body: chordsToChartBody(played) })
     prependChart(chart)
-    router.push(`/jam/chart?id=${chart.id}`)
+    router.push(chartLink(chart.id))
   }
 
   const capoList = chords.length >= 2 ? capoOptions(chords) : []

@@ -10,6 +10,7 @@ import { BigButton, Chip } from "./ui"
 import {
   CLASSIC_BY_ID, classicChordNames, recommendClassics, songsUsing, supportFor, type Classic, type ClassicPart,
 } from "@/lib/jam/classics"
+import { chartLink } from "@/lib/jam/back"
 import { chordsToChartBody } from "@/lib/jam/charts"
 import type { GenreId } from "@/lib/jam/genres"
 import { makeChart, prependChart } from "@/lib/jam/storage"
@@ -23,7 +24,7 @@ const PARTS: { id: ClassicPart | "any"; label: string }[] = [
   { id: "riff", label: "Riff" },
 ]
 
-function Card({ c, keyRef, onChart }: { c: Classic; keyRef: KeyRef; onChart: (c: Classic, chords: string[]) => void }) {
+function Card({ c, keyRef, both, onChart }: { c: Classic; keyRef: KeyRef; both?: boolean; onChart: (c: Classic, chords: string[]) => void }) {
   const { band } = useBand()
   const [open, setOpen] = useState(false)
   const flats = prefersFlats({ root: keyRef.root, minor: false })
@@ -36,7 +37,10 @@ function Card({ c, keyRef, onChart }: { c: Classic; keyRef: KeyRef; onChart: (c:
   return (
     <li id={id} className="rounded-2xl border border-white/15 bg-white/[0.06] p-4">
       <div className="flex items-start justify-between gap-2">
-        <h2 className="text-lg font-bold leading-tight">{c.name}</h2>
+        <h2 className="text-lg font-bold leading-tight">
+          {c.name}
+          {both && <span className="ml-2 inline-block rounded-md bg-amber-400 px-1.5 py-0.5 align-middle text-[11px] font-bold uppercase tracking-wide text-slate-950">Fits both</span>}
+        </h2>
         <span className="shrink-0 rounded-lg bg-white/10 px-2 py-1 text-xs font-semibold text-purple-200">{noteName(keyRef.root, flats)} major</span>
       </div>
       <p className="mt-2 text-sm font-black tracking-wide text-amber-300">{c.roman.join("  ")}</p>
@@ -120,13 +124,13 @@ function Card({ c, keyRef, onChart }: { c: Classic; keyRef: KeyRef; onChart: (c:
   )
 }
 
-export default function ClassicsList({ keyRef, genre }: { keyRef: KeyRef; genre: GenreId }) {
+export default function ClassicsList({ keyRef, genres }: { keyRef: KeyRef; genres: GenreId[] }) {
   const router = useRouter()
   const [part, setPart] = useState<ClassicPart | "any">("any")
 
   const list = useMemo(
-    () => recommendClassics({ genre, part: part === "any" ? undefined : part }),
-    [genre, part]
+    () => recommendClassics({ genre: genres, part: part === "any" ? undefined : part }),
+    [genres, part]
   )
 
   function sendToChart(c: Classic, chords: string[]) {
@@ -138,19 +142,19 @@ export default function ClassicsList({ keyRef, genre }: { keyRef: KeyRef; genre:
       body: chordsToChartBody(chords),
     })
     prependChart(chart)
-    router.push(`/jam/chart?id=${chart.id}`)
+    router.push(chartLink(chart.id, `#classic-${c.id}`))
   }
 
   return (
     <div className="space-y-4">
       <p className="text-sm leading-relaxed text-purple-200">
-        Nine chord loops that show up in thousands of songs, best fits for your style first. Each one has real shapes at five places on the neck, so two guitars never have to play the same thing.
+        Nine chord loops that show up in thousands of songs, best fits for your style first.{genres.length > 1 && " Loops that suit both styles are marked."} Each one has real shapes at five places on the neck, so two guitars never have to play the same thing.
       </p>
       <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Song part">
         {PARTS.map(p => <Chip key={p.id} active={part === p.id} onClick={() => setPart(p.id)} className="shrink-0">{p.label}</Chip>)}
       </div>
       <ul className="space-y-3">
-        {list.map(c => <Card key={`${c.id}-${keyRef.root}`} c={c} keyRef={keyRef} onChart={sendToChart} />)}
+        {list.map(c => <Card key={`${c.id}-${keyRef.root}`} c={c} keyRef={keyRef} both={genres.length > 1 && genres.every(g => c.genres.includes(g))} onChart={sendToChart} />)}
       </ul>
       <p className="text-sm text-purple-200">
         Not sure which one a song uses? Type its chords into the <Link href="/jam/builder" className="font-semibold text-amber-300 underline underline-offset-2">Song Builder</Link> and it will tell you.

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+import { chartLink } from "@/lib/jam/back"
 import { chordsToChartBody } from "@/lib/jam/charts"
 import { makeChart, prependChart } from "@/lib/jam/storage"
 import { MOODS, chordOptions, moodChord, surpriseSwap, type Mood } from "@/lib/jam/swap"
@@ -68,7 +69,7 @@ export default function ChordLab({
       body: chordsToChartBody(chords),
     })
     prependChart(chart)
-    router.push(`/jam/chart?id=${chart.id}`)
+    router.push(chartLink(chart.id))
   }
 
   return (

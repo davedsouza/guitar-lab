@@ -123,18 +123,24 @@ export function usePins() {
 
 export function ToolGuide() {
   return (
-    <Panel title="What each tool is for">
-      <p className="mb-3 text-sm text-purple-200">Tap a tool to see what it does and when you would reach for it.</p>
-      <ul className="space-y-2">
+    <details className="group rounded-2xl border border-white/15 bg-white/[0.06]">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0">
+          <span className="block text-xs font-bold uppercase tracking-wider text-purple-300">What each tool is for</span>
+          <span className="block text-sm text-purple-200">What it does and when you would use it</span>
+        </span>
+        <span aria-hidden className="shrink-0 text-xl text-purple-300 transition-transform group-open:rotate-90">›</span>
+      </summary>
+      <ul className="space-y-2 px-4 pb-4">
         {JAM_MODULES.map(m => (
           <li key={m.href} className="rounded-xl bg-slate-950/60">
-            <details className="group">
+            <details className="group/tool">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">
                   <span className="block text-base font-bold">{m.title}</span>
                   <span className="block text-xs text-purple-200">{m.sub}</span>
                 </span>
-                <span aria-hidden className="shrink-0 text-xl text-purple-300 transition-transform group-open:rotate-90">›</span>
+                <span aria-hidden className="shrink-0 text-xl text-purple-300 transition-transform group-open/tool:rotate-90">›</span>
               </summary>
               <div className="space-y-2 px-4 pb-4 text-sm leading-relaxed text-white/90">
                 <p>{m.what}</p>
@@ -146,6 +152,6 @@ export function ToolGuide() {
           </li>
         ))}
       </ul>
-    </Panel>
+    </details>
   )
 }

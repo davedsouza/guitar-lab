@@ -34,14 +34,25 @@ function Tile({ m, pinned, onPin }: { m: JamModule; pinned: boolean; onPin: () =
   )
 }
 
+const MORE = ["/jam/circle", "/jam/patterns", "/harmonica"]
+
 export default function JamHub() {
   const [pins, setPins] = usePins()
   const toggle = (href: string) => setPins(prev => (prev.includes(href) ? prev.filter(p => p !== href) : [...prev, href]))
   const pinned = pins.map(h => JAM_MODULES.find(m => m.href === h)).filter((m): m is JamModule => !!m)
-  const rest = JAM_MODULES.filter(m => !pinned.includes(m))
+  const rest = JAM_MODULES.filter(m => !pinned.includes(m) && !MORE.includes(m.href))
+  const more = JAM_MODULES.filter(m => !pinned.includes(m) && MORE.includes(m.href))
 
   return (
     <div className="space-y-5">
+      <Panel title="Who is playing?">
+        <BandPicker />
+        <p className="mt-3 text-sm text-purple-200">Your picks tailor the tips on the Ideas, Chart, Nashville and Patterns screens.</p>
+      </Panel>
+      <Panel title="Guitar sound">
+        <GuitarTonePicker />
+        <p className="mt-3 text-sm text-purple-200">Used wherever you tap Play: chord diagrams, scales, the Chord Identifier and progression playback.</p>
+      </Panel>
       <TourCard />
       <BackupReminder />
       <JamSearch />
@@ -63,17 +74,27 @@ export default function JamHub() {
             </div>
           ))}
         </div>
+        {more.length > 0 && (
+          <details className="group mt-3 rounded-2xl border border-white/15 bg-white/[0.04]">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2 [&::-webkit-details-marker]:hidden">
+              <span className="min-w-0">
+                <span className="block text-base font-bold text-white">More tools</span>
+                <span className="block text-sm text-purple-200">{more.map(m => m.title).join(", ")}</span>
+              </span>
+              <span aria-hidden className="shrink-0 text-xl text-purple-300 transition-transform group-open:rotate-90">›</span>
+            </summary>
+            <div className="grid grid-cols-2 gap-3 px-3 pb-3">
+              {more.map((m, i) => (
+                <div key={m.href} className={i === more.length - 1 && more.length % 2 === 1 ? "col-span-2" : ""}>
+                  <Tile m={m} pinned={false} onPin={() => toggle(m.href)} />
+                </div>
+              ))}
+            </div>
+          </details>
+        )}
         <p className="mt-2 text-sm text-purple-200">Tap the star on a tool to keep it at the top.</p>
       </section>
       <ToolGuide />
-      <Panel title="Who is playing?">
-        <BandPicker />
-        <p className="mt-3 text-sm text-purple-200">Your picks tailor the tips on the Ideas, Chart, Nashville and Patterns screens.</p>
-      </Panel>
-      <Panel title="Guitar sound">
-        <GuitarTonePicker />
-        <p className="mt-3 text-sm text-purple-200">Used wherever you tap Play: chord diagrams, scales, the Chord Identifier and progression playback.</p>
-      </Panel>
       <VideoShelf slug="jam" label="Jam tracks & tips" className="" />
       <Panel title="Use it without signal">
         <OfflineSetup />

@@ -1,8 +1,9 @@
 "use client"
 
-import { useRouter } from "next/navigation"
-import { useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { Suspense, useEffect, useState } from "react"
 import BandGuidance from "@/components/jam/BandGuidance"
+import ClassicsList from "@/components/jam/ClassicsList"
 import ChordLab, { applySwaps, type Swaps } from "@/components/jam/ChordLab"
 import { ChordTap } from "@/components/jam/ChordSheet"
 import PlayBar from "@/components/jam/PlayBar"
@@ -10,7 +11,7 @@ import KeyPicker from "@/components/jam/KeyPicker"
 import { BigButton, Chip, NextSteps, Panel } from "@/components/jam/ui"
 import { GENRES, type GenreId, type JamProgression } from "@/lib/jam/genres"
 import { chordsToChartBody, progressionChords, progressionKeyLabel } from "@/lib/jam/charts"
-import { makeChart, prependChart, useRememberedKey } from "@/lib/jam/storage"
+import { makeChart, prependChart, useLocalState, useRememberedKey } from "@/lib/jam/storage"
 import { noteName, prefersFlats, type KeyRef } from "@/lib/jam/theory"
 
 function Card({
@@ -61,8 +62,22 @@ function Card({
   )
 }
 
+type View = "classics" | "style"
+const parseView = (raw: unknown): View | null => (raw === "classics" || raw === "style" ? raw : null)
+
 export default function ProgressionIdeas() {
+  return (
+    <Suspense fallback={null}>
+      <IdeasInner />
+    </Suspense>
+  )
+}
+
+function IdeasInner() {
   const router = useRouter()
+  const params = useSearchParams()
+  const [storedView, setStoredView] = useLocalState<View>("jam.ideas.view.v1", "classics", parseView)
+  const view = parseView(params.get("view")) ?? storedView
   const [genre, setGenre] = useState<GenreId>("pop")
   const [key, setKey] = useRememberedKey({ root: 7, minor: false }, false)
   const [order, setOrder] = useState(0)
@@ -71,6 +86,17 @@ export default function ProgressionIdeas() {
   const list = info.progressions
   // Shuffle by rotating the list so each press shows a different first card
   const shown = [...list.slice(order % list.length), ...list.slice(0, order % list.length)]
+
+  useEffect(() => {
+    const hash = window.location.hash
+    if (view !== "classics" || !hash.startsWith("#classic-")) return
+    document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" })
+  }, [view])
+
+  function pickView(v: View) {
+    setStoredView(v)
+    if (params.get("view")) router.replace("/jam/progressions", { scroll: false })
+  }
 
   function sendToChart(p: JamProgression, chords: string[]) {
     const effective: KeyRef = { root: key.root, minor: p.minor ?? key.minor }
@@ -87,6 +113,10 @@ export default function ProgressionIdeas() {
 
   return (
     <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="What to look at">
+        <Chip active={view === "classics"} onClick={() => pickView("classics")}>Classic loops</Chip>
+        <Chip active={view === "style"} onClick={() => pickView("style")}>Ideas by style</Chip>
+      </div>
       <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Genre">
         {GENRES.map(g => (
           <Chip key={g.id} active={genre === g.id} onClick={() => { setGenre(g.id); setOrder(0) }} className="shrink-0">{g.label}</Chip>
@@ -98,24 +128,30 @@ export default function ProgressionIdeas() {
         <KeyPicker value={key} onChange={setKey} label="Play in" allowMinor={false} />
       </Panel>
 
-      <BigButton className="w-full" onClick={() => setOrder(o => o + 1 + Math.floor(Math.random() * (list.length - 1)))}>
-        Shuffle
-      </BigButton>
+      {view === "classics" ? (
+        <ClassicsList keyRef={key} genre={genre} />
+      ) : (
+        <>
+          <BigButton className="w-full" onClick={() => setOrder(o => o + 1 + Math.floor(Math.random() * (list.length - 1)))}>
+            Shuffle
+          </BigButton>
 
-      <p className="text-sm text-purple-200">Tap any chord to see how to play it. Open &quot;Play it and try changes&quot; on a card to hear it and swap chords.</p>
+          <p className="text-sm text-purple-200">Tap any chord to see how to play it. Open &quot;Play it and try changes&quot; on a card to hear it and swap chords.</p>
 
-      <ul className="space-y-3">
-        {shown.map(p => (
-          <Card key={`${p.name}-${key.root}`} p={p} keyRef={key} genre={genre} onChart={c => sendToChart(p, c)} />
-        ))}
-      </ul>
+          <ul className="space-y-3">
+            {shown.map(p => (
+              <Card key={`${p.name}-${key.root}`} p={p} keyRef={key} genre={genre} onChart={c => sendToChart(p, c)} />
+            ))}
+          </ul>
 
-      <BandGuidance
-        genre={genre}
-        title={`${info.label}: who plays what`}
-        defaultOpen
-        progressions={shown.map(p => ({ label: p.name, chords: progressionChords(p, key), key: { root: key.root, minor: p.minor ?? key.minor } }))}
-      />
+          <BandGuidance
+            genre={genre}
+            title={`${info.label}: who plays what`}
+            defaultOpen
+            progressions={shown.map(p => ({ label: p.name, chords: progressionChords(p, key), key: { root: key.root, minor: p.minor ?? key.minor } }))}
+          />
+        </>
+      )}
       <NextSteps items={[{ href: "/jam/builder", label: "Song Builder" }, { href: "/jam/chart", label: "Chart" }, { href: "/jam/scales", label: "Scales" }, { href: "/jam/solo", label: "Solo over these" }]} />
     </div>
   )

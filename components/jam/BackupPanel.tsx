@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { exportBackup, importBackup } from "@/lib/jam/share"
+import { downloadBackup, importBackup } from "@/lib/jam/share"
 import { Hint } from "./ui"
 
 export default function BackupPanel() {
@@ -10,15 +10,7 @@ export default function BackupPanel() {
   const [bad, setBad] = useState(false)
 
   function download() {
-    const blob = new Blob([exportBackup()], { type: "application/json" })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement("a")
-    a.href = url
-    a.download = `guitar-lab-backup-${new Date().toISOString().slice(0, 10)}.json`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    downloadBackup()
     setBad(false)
     setMsg("Backup saved to your downloads.")
   }

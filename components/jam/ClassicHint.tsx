@@ -18,7 +18,7 @@ export default function ClassicHint({ chords, label }: { chords: string[]; label
 
   function open() {
     setKey({ root: match!.key, minor: false })
-    router.push(`/jam/classics#classic-${classic.id}`)
+    router.push(`/jam/progressions?view=classics#classic-${classic.id}`)
   }
 
   return (
@@ -40,7 +40,7 @@ export default function ClassicHint({ chords, label }: { chords: string[]; label
         See shapes up the neck in {keyName}
       </button>
       <p className="mt-1 text-xs text-amber-100/70">
-        Or browse <Link href="/jam/classics" className="font-semibold underline underline-offset-2">all nine</Link>.
+        Or browse <Link href="/jam/progressions?view=classics" className="font-semibold underline underline-offset-2">all nine</Link>.
       </p>
     </div>
   )

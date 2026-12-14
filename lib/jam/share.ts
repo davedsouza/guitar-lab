@@ -1,3 +1,4 @@
+import { BACKUP_LAST_KEY } from "./hub"
 import { BAND_KEY, CHARTS_KEY, SETLIST_KEY, makeChart, parseCharts, parseSetlist, readJSON, writeJSON, type SavedChart, type SetlistItem } from "./storage"
 
 export function chartToText(c: SavedChart): string {
@@ -56,6 +57,19 @@ export function exportBackup(): string {
     // unreadable storage: export what we have
   }
   return JSON.stringify({ app: BACKUP_TAG, version: 1, saved: new Date().toISOString(), data }, null, 2)
+}
+
+export function downloadBackup() {
+  const blob = new Blob([exportBackup()], { type: "application/json" })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement("a")
+  a.href = url
+  a.download = `guitar-lab-backup-${new Date().toISOString().slice(0, 10)}.json`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  writeJSON(BACKUP_LAST_KEY, Date.now())
 }
 
 export interface ImportResult {

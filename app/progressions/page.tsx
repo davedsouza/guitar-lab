@@ -378,7 +378,7 @@ export default function Progressions() {
             </p>
             <ClassicShapes key={`${classic.id}-${selectedKey}`} classic={classic} keyRoot={selectedKey} />
             <p className="mt-3 text-sm">
-              <Link href="/jam/classics" className="font-semibold text-amber-300 underline underline-offset-2">Open in Jam Mode</Link>
+              <Link href="/jam/progressions?view=classics" className="font-semibold text-amber-300 underline underline-offset-2">Open in Jam Mode</Link>
               <span className="text-purple-200"> for what to play on lead, bass, piano and harmonica.</span>
             </p>
           </div>

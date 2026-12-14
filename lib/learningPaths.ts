@@ -79,7 +79,7 @@ export const LEARNING_PATHS: LearningPath[] = [
       { href: "/triads",                  label: "Triads" },
       { href: "/tonal-map",               label: "Tonal Map" },
       { href: "/progressions",            label: "Progressions" },
-      { href: "/jam/classics",            label: "Classic Loops" },
+      { href: "/jam/progressions?view=classics", label: "Classic Loops" },
       { href: "/chord-substitutions",     label: "Chord Substitutions" },
     ],
   },

@@ -1,10 +1,13 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { Suspense, useMemo, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { ChordCard } from "@/components/jam/ChordView"
 import { Chip, NextSteps, Panel, inputClass } from "@/components/jam/ui"
 import Link from "next/link"
 import { SHARP_NAMES, findVoicings, parseChord, voicingsFor } from "@/lib/jam/theory"
+import { PIN_CHORDS_KEY, parseStrings } from "@/lib/jam/hub"
+import { useLocalState } from "@/lib/jam/storage"
 import { BIBLE_GROUPS, BIBLE_QUALITIES } from "@/lib/chordBible"
 
 function chipLabel(q: { label: string; suffix: string }) {
@@ -13,9 +16,25 @@ function chipLabel(q: { label: string; suffix: string }) {
 
 const QUICK = ["C", "D", "E", "F", "G", "A", "Am", "Dm", "Em", "Bm", "G7", "D7"]
 
-export default function ChordFinder() {
-  const [root, setRoot] = useState(0)
-  const [quality, setQuality] = useState("Major")
+export default function ChordFinderPage() {
+  return (
+    <Suspense fallback={<p className="text-purple-200">Loading...</p>}>
+      <ChordFinder />
+    </Suspense>
+  )
+}
+
+function ChordFinder() {
+  const param = useSearchParams().get("c")
+  const initial = useMemo(() => {
+    if (!param) return null
+    const m = findVoicings(param)
+    const p = parseChord(param)
+    return m && p ? { root: p.root, quality: m.quality } : null
+  }, [param])
+  const [root, setRoot] = useState(initial?.root ?? 0)
+  const [quality, setQuality] = useState(initial?.quality ?? "Major")
+  const [pinned, setPinned] = useLocalState<string[]>(PIN_CHORDS_KEY, [], parseStrings)
   const [voicing, setVoicing] = useState(0)
   const [text, setText] = useState("")
   const [note, setNote] = useState("")
@@ -30,6 +49,17 @@ export default function ChordFinder() {
     setQuality(q)
     setVoicing(0)
   }
+
+  function pickByName(name: string) {
+    const m = findVoicings(name)
+    const p = parseChord(name)
+    if (m && p) select(p.root, m.quality)
+    setText("")
+    setNote("")
+  }
+
+  const isPinned = pinned.includes(display)
+  const togglePin = () => setPinned(prev => (prev.includes(display) ? prev.filter(c => c !== display) : [...prev, display]))
 
   function search(value: string) {
     setText(value)
@@ -59,21 +89,19 @@ export default function ChordFinder() {
         {note && <p className="mt-2 text-sm text-amber-300">{note}</p>}
       </div>
 
+      {pinned.length > 0 && (
+        <div>
+          <p className="mb-1 text-xs font-bold uppercase tracking-wider text-purple-300">Your pinned chords</p>
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+            {pinned.map(c => (
+              <Chip key={c} className="shrink-0 border-amber-400/60" active={c === display} onClick={() => pickByName(c)}>{c}</Chip>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {QUICK.map(c => (
-          <Chip
-            key={c}
-            className="shrink-0"
-            onClick={() => {
-              const m = findVoicings(c)
-              const p = parseChord(c)
-              if (m && p) select(p.root, m.quality)
-              setText("")
-              setNote("")
-            }}
-          >
-            {c}
-          </Chip>
+          <Chip key={c} className="shrink-0" onClick={() => pickByName(c)}>{c}</Chip>
         ))}
       </div>
 
@@ -104,6 +132,15 @@ export default function ChordFinder() {
 
       <Panel>
         <ChordCard name={display} voicings={voicings} index={voicing} onIndex={setVoicing} />
+        <button
+          type="button"
+          onClick={togglePin}
+          aria-pressed={isPinned}
+          className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-semibold text-white active:bg-white/20"
+        >
+          <span aria-hidden className={isPinned ? "text-amber-300" : ""}>{isPinned ? "★" : "☆"}</span>
+          {isPinned ? `Unpin ${display}` : `Pin ${display} for quick access`}
+        </button>
         <Link
           href={`/chord-bible?root=${root}&q=${qInfo.id}`}
           className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-semibold text-amber-300 active:bg-white/20"

@@ -2,21 +2,23 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { BandProvider, useBand } from "@/components/jam/BandContext"
 import { ChordSheetProvider } from "@/components/jam/ChordSheet"
 import BandPicker from "@/components/jam/BandPicker"
 import GuitarTonePicker from "@/components/GuitarTonePicker"
 import { GUITARS, useGuitarKind } from "@/lib/jam/guitarAudio"
 import { bandSummary } from "@/lib/jam/band"
+import { recordVisit } from "@/lib/jam/hub"
+import { JAM_MODULE_BY_HREF } from "@/lib/jam/modules"
+import { useOfflineWorker } from "@/components/jam/OfflineSetup"
 
 const TITLES: Record<string, string> = {
   "/jam/chords": "Chord Finder",
   "/jam/nashville": "Nashville Cheat Sheet",
   "/jam/transpose": "Transpose & Capo",
   "/jam/chart": "Chart",
-  "/jam/progressions": "Progression Ideas",
-  "/jam/classics": "Classic Progressions",
+  "/jam/progressions": "Ideas & Loops",
   "/jam/setlist": "Setlist",
   "/jam/key-finder": "Key Finder",
   "/jam/builder": "Song Builder",
@@ -93,13 +95,35 @@ function Bar() {
   )
 }
 
+function About() {
+  const pathname = usePathname()
+  const m = JAM_MODULE_BY_HREF[pathname]
+  if (!m || pathname === "/jam") return null
+  return (
+    <details key={pathname} className="mb-4 rounded-xl border border-white/15 bg-white/[0.05]">
+      <summary className="flex min-h-12 cursor-pointer items-center px-4 text-sm font-semibold text-purple-200">What is this for?</summary>
+      <div className="space-y-2 px-4 pb-4 text-sm leading-relaxed text-white/90">
+        <p>{m.what}</p>
+        <p><span className="font-bold text-amber-300">Why use it:</span> {m.why}</p>
+        <p><span className="font-bold text-amber-300">Reach for it when:</span> {m.when}</p>
+      </div>
+    </details>
+  )
+}
+
 export default function JamLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
+  useOfflineWorker()
+  useEffect(() => { recordVisit(pathname) }, [pathname])
   return (
     <BandProvider>
       <ChordSheetProvider>
         <div className="min-h-dvh bg-slate-950 text-white">
           <Bar />
-          <div className="mx-auto max-w-3xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">{children}</div>
+          <div className="mx-auto max-w-3xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">
+            <About />
+            {children}
+          </div>
         </div>
       </ChordSheetProvider>
     </BandProvider>

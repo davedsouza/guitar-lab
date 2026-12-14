@@ -205,7 +205,7 @@ function ChordBibleInner() {
             Looking for something quicker? Try the{" "}
             <Link href="/jam/chords" className="font-semibold text-amber-300 underline">Jam chord finder</Link>.
             Want to see these chords in a real loop? Open the{" "}
-            <Link href="/jam/classics" className="font-semibold text-amber-300 underline">classic progressions</Link>.
+            <Link href="/jam/progressions?view=classics" className="font-semibold text-amber-300 underline">classic progressions</Link>.
           </Hint>
         </div>
       </div>

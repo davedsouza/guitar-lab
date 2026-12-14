@@ -763,7 +763,7 @@ export default function DiatonicChordsPage() {
         <VideoShelf slug="diatonic-chords" />
         <p className="mb-4 text-sm text-purple-200">
           Ready to use these chords? See the nine{" "}
-          <Link href="/jam/classics" className="font-semibold text-amber-300 underline">classic chord loops</Link>
+          <Link href="/jam/progressions?view=classics" className="font-semibold text-amber-300 underline">classic chord loops</Link>
           {" "}built from them, with shapes up the neck.
         </p>
 
